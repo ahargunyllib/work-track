@@ -153,7 +153,6 @@ WorkTrack is a **Multi-Tenant Employee Attendance Management System** designed f
 * Email (unique within company)
 * Job Title
 * Join Date
-* Status (Active / Inactive)
 * Created By (manager ID)
 * Created At / Updated At
 
@@ -206,8 +205,6 @@ WorkTrack is a **Multi-Tenant Employee Attendance Management System** designed f
 * Status (enum: on_time, late, absent)
 * Late Minutes (integer, 0 for on-time)
 * Penalty Percentage (calculated based on late minutes)
-* Manager Annotation (text, nullable)
-* Is Immutable (boolean, true after day ends)
 * Created At / Updated At
 
 **Rules:**
@@ -216,7 +213,6 @@ WorkTrack is a **Multi-Tenant Employee Attendance Management System** designed f
 * Check-in is blocked on weekends and configured non-working days
 * Check-out can only be performed after check-in
 * Check-in time must be earlier than check-out time
-* Records become immutable at end-of-day (configurable cutoff time)
 * Late minutes = minutes between (check-in time) and (work start + grace period)
 * Penalty percentage = (late minutes / 10) × company late penalty rate
 
@@ -638,16 +634,6 @@ Below 75% → Poor ✗ (Red)
 
 ### 7.4 Data Integrity
 
-**Edge Case: Manager tries to edit historical attendance**
-* **Validation**: Check if attendance record is immutable (after day ends)
-* **Action**: Block edit, allow annotation only
-* **Resolution**: Manager can add notes/comments but cannot modify timestamps or status
-
-**Edge Case: Employee deactivated mid-month**
-* **Validation**: Deactivation sets status to inactive, preserves historical data
-* **Action**: Block future check-ins, keep past attendance intact
-* **Resolution**: Monthly report includes data up to deactivation date
-
 **Edge Case: Company settings changed mid-month**
 * **Validation**: Settings changes apply to future attendance only
 * **Action**: Historical attendance uses settings from original check-in date
@@ -755,7 +741,7 @@ Below 75% → Poor ✗ (Red)
 * `id`, `company_id` (FK), `full_name`, `email`, `password_hash`, `created_at`, `updated_at`
 
 **Employee**
-* `id`, `company_id` (FK), `full_name`, `email`, `job_title`, `join_date`, `status`, `created_by_manager_id` (FK), `created_at`, `updated_at`
+* `id`, `company_id` (FK), `full_name`, `email`, `job_title`, `join_date`, `created_by_manager_id` (FK), `created_at`, `updated_at`
 
 **Attendance**
 * `id`, `employee_id` (FK), `company_id` (FK), `date`, `check_in_time`, `check_in_location`, `check_in_ip`, `check_in_device`, `check_out_time`, `check_out_location`, `check_out_ip`, `check_out_device`, `status`, `late_minutes`, `penalty_percentage`, `manager_annotation`, `is_immutable`, `created_at`, `updated_at`
@@ -807,7 +793,6 @@ Below 75% → Poor ✗ (Red)
 
 * Company timezone and country cannot be changed after creation (data integrity)
 * Manager can only belong to one company at a time
-* Attendance records become immutable after end-of-day cutoff
 * Late penalty formula is continuous (minutes-based, not tiered)
 * No real-time GPS tracking during work hours (only at check-in/out)
 * Public holiday data depends on external sources or manual entry

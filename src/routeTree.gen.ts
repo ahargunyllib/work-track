@@ -9,21 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as DashboardHomeIndexRouteImport } from './routes/dashboard/home/index'
+import { Route as DashboardHolidaysIndexRouteImport } from './routes/dashboard/holidays/index'
+import { Route as DashboardEmployeesIndexRouteImport } from './routes/dashboard/employees/index'
+import { Route as DashboardCompanyIndexRouteImport } from './routes/dashboard/company/index'
+import { Route as DashboardAnalyticsIndexRouteImport } from './routes/dashboard/analytics/index'
+import { Route as DashboardCompanyCreateRouteImport } from './routes/dashboard/company/create'
 import { Route as ApiTrpcSplatRouteImport } from './routes/api/trpc.$'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
+const DashboardRouteRoute = DashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardIndexRoute = DashboardIndexRouteImport.update({
-  id: '/dashboard/',
-  path: '/dashboard/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
@@ -41,87 +48,165 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardHomeIndexRoute = DashboardHomeIndexRouteImport.update({
+  id: '/home/',
+  path: '/home/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardHolidaysIndexRoute = DashboardHolidaysIndexRouteImport.update({
+  id: '/holidays/',
+  path: '/holidays/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardEmployeesIndexRoute = DashboardEmployeesIndexRouteImport.update({
+  id: '/employees/',
+  path: '/employees/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardCompanyIndexRoute = DashboardCompanyIndexRouteImport.update({
+  id: '/company/',
+  path: '/company/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardAnalyticsIndexRoute = DashboardAnalyticsIndexRouteImport.update({
+  id: '/analytics/',
+  path: '/analytics/',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardCompanyCreateRoute = DashboardCompanyCreateRouteImport.update({
+  id: '/company/create',
+  path: '/company/create',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
 const ApiTrpcSplatRoute = ApiTrpcSplatRouteImport.update({
   id: '/api/trpc/$',
   path: '/api/trpc/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
-  '/dashboard/': typeof DashboardIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
+  '/dashboard/company/create': typeof DashboardCompanyCreateRoute
+  '/dashboard/analytics/': typeof DashboardAnalyticsIndexRoute
+  '/dashboard/company/': typeof DashboardCompanyIndexRoute
+  '/dashboard/employees/': typeof DashboardEmployeesIndexRoute
+  '/dashboard/holidays/': typeof DashboardHolidaysIndexRoute
+  '/dashboard/home/': typeof DashboardHomeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
-  '/dashboard': typeof DashboardIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
+  '/dashboard/company/create': typeof DashboardCompanyCreateRoute
+  '/dashboard/analytics': typeof DashboardAnalyticsIndexRoute
+  '/dashboard/company': typeof DashboardCompanyIndexRoute
+  '/dashboard/employees': typeof DashboardEmployeesIndexRoute
+  '/dashboard/holidays': typeof DashboardHolidaysIndexRoute
+  '/dashboard/home': typeof DashboardHomeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
-  '/dashboard/': typeof DashboardIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
+  '/dashboard/company/create': typeof DashboardCompanyCreateRoute
+  '/dashboard/analytics/': typeof DashboardAnalyticsIndexRoute
+  '/dashboard/company/': typeof DashboardCompanyIndexRoute
+  '/dashboard/employees/': typeof DashboardEmployeesIndexRoute
+  '/dashboard/holidays/': typeof DashboardHolidaysIndexRoute
+  '/dashboard/home/': typeof DashboardHomeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/dashboard'
     | '/api/health'
     | '/auth/login'
     | '/auth/register'
-    | '/dashboard/'
+    | '/api/auth/$'
     | '/api/trpc/$'
+    | '/dashboard/company/create'
+    | '/dashboard/analytics/'
+    | '/dashboard/company/'
+    | '/dashboard/employees/'
+    | '/dashboard/holidays/'
+    | '/dashboard/home/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/dashboard'
     | '/api/health'
     | '/auth/login'
     | '/auth/register'
-    | '/dashboard'
+    | '/api/auth/$'
     | '/api/trpc/$'
+    | '/dashboard/company/create'
+    | '/dashboard/analytics'
+    | '/dashboard/company'
+    | '/dashboard/employees'
+    | '/dashboard/holidays'
+    | '/dashboard/home'
   id:
     | '__root__'
     | '/'
+    | '/dashboard'
     | '/api/health'
     | '/auth/login'
     | '/auth/register'
-    | '/dashboard/'
+    | '/api/auth/$'
     | '/api/trpc/$'
+    | '/dashboard/company/create'
+    | '/dashboard/analytics/'
+    | '/dashboard/company/'
+    | '/dashboard/employees/'
+    | '/dashboard/holidays/'
+    | '/dashboard/home/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthRegisterRoute: typeof AuthRegisterRoute
-  DashboardIndexRoute: typeof DashboardIndexRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiTrpcSplatRoute: typeof ApiTrpcSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard/': {
-      id: '/dashboard/'
-      path: '/dashboard'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/register': {
@@ -145,6 +230,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/home/': {
+      id: '/dashboard/home/'
+      path: '/home'
+      fullPath: '/dashboard/home/'
+      preLoaderRoute: typeof DashboardHomeIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/holidays/': {
+      id: '/dashboard/holidays/'
+      path: '/holidays'
+      fullPath: '/dashboard/holidays/'
+      preLoaderRoute: typeof DashboardHolidaysIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/employees/': {
+      id: '/dashboard/employees/'
+      path: '/employees'
+      fullPath: '/dashboard/employees/'
+      preLoaderRoute: typeof DashboardEmployeesIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/company/': {
+      id: '/dashboard/company/'
+      path: '/company'
+      fullPath: '/dashboard/company/'
+      preLoaderRoute: typeof DashboardCompanyIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/analytics/': {
+      id: '/dashboard/analytics/'
+      path: '/analytics'
+      fullPath: '/dashboard/analytics/'
+      preLoaderRoute: typeof DashboardAnalyticsIndexRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/company/create': {
+      id: '/dashboard/company/create'
+      path: '/company/create'
+      fullPath: '/dashboard/company/create'
+      preLoaderRoute: typeof DashboardCompanyCreateRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/api/trpc/$': {
       id: '/api/trpc/$'
       path: '/api/trpc/$'
@@ -152,15 +279,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTrpcSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface DashboardRouteRouteChildren {
+  DashboardCompanyCreateRoute: typeof DashboardCompanyCreateRoute
+  DashboardAnalyticsIndexRoute: typeof DashboardAnalyticsIndexRoute
+  DashboardCompanyIndexRoute: typeof DashboardCompanyIndexRoute
+  DashboardEmployeesIndexRoute: typeof DashboardEmployeesIndexRoute
+  DashboardHolidaysIndexRoute: typeof DashboardHolidaysIndexRoute
+  DashboardHomeIndexRoute: typeof DashboardHomeIndexRoute
+}
+
+const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardCompanyCreateRoute: DashboardCompanyCreateRoute,
+  DashboardAnalyticsIndexRoute: DashboardAnalyticsIndexRoute,
+  DashboardCompanyIndexRoute: DashboardCompanyIndexRoute,
+  DashboardEmployeesIndexRoute: DashboardEmployeesIndexRoute,
+  DashboardHolidaysIndexRoute: DashboardHolidaysIndexRoute,
+  DashboardHomeIndexRoute: DashboardHomeIndexRoute,
+}
+
+const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
+  DashboardRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRouteRoute: DashboardRouteRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthRegisterRoute: AuthRegisterRoute,
-  DashboardIndexRoute: DashboardIndexRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiTrpcSplatRoute: ApiTrpcSplatRoute,
 }
 export const routeTree = rootRouteImport
