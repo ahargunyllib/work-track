@@ -9,10 +9,13 @@
     "check": "ultracite check",
     "fix": "ultracite fix",
     "prepare": "lefthook install",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy": "vite build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
     "@base-ui/react": "^1.1.0",
+    "@cloudflare/vite-plugin": "^1.23.1",
     "@fontsource-variable/figtree": "^5.2.10",
     "@hugeicons/core-free-icons": "^3.1.1",
     "@hugeicons/react": "^1.1.4",
@@ -51,6 +54,7 @@
     "typescript": "^5.7.2",
     "ultracite": "7.1.4",
     "vite": "^7.1.7",
-    "vite-tsconfig-paths": "^6.0.2"
+    "vite-tsconfig-paths": "^6.0.2",
+    "wrangler": "^4.63.0"
   }
 }
