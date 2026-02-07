@@ -1,10 +1,10 @@
 import { db, schema } from "@/server/db";
 import { env } from "@/shared/lib/env/server";
-import { type BetterAuthOptions, betterAuth } from "better-auth";
+import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 
-export const auth = betterAuth<BetterAuthOptions>({
+export const auth = betterAuth({
   appName: "work-track",
   database: drizzleAdapter(db, {
     provider: "sqlite",
@@ -30,7 +30,7 @@ export const auth = betterAuth<BetterAuthOptions>({
     },
   },
   secret: env.BETTER_AUTH_SECRET,
-  baseURL: "http://localhost:3000",
+  baseURL: env.BETTER_AUTH_URL,
   advanced: {
     defaultCookieAttributes: {
       sameSite: "none",
@@ -39,4 +39,13 @@ export const auth = betterAuth<BetterAuthOptions>({
     },
   },
   plugins: [tanstackStartCookies()],
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        defaultValue: "manager",
+        input: false,
+      },
+    },
+  },
 });

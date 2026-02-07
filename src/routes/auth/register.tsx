@@ -20,11 +20,10 @@ import {
   FieldLabel,
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { useTRPC } from "@/shared/lib/trpc";
+import { authClient } from "@/shared/lib/auth/client";
 import { Alert02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useForm } from "@tanstack/react-form";
-import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-adapter";
 import { useState } from "react";
@@ -34,19 +33,16 @@ export const Route = createFileRoute("/auth/register")({
   component: RouteComponent,
   validateSearch: zodValidator(
     z.object({
-      callbackUrl: z.url().optional(),
+      callbackUrl: z.string().optional(),
     })
   ),
 });
 
 function RouteComponent() {
-  const trpc = useTRPC();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
 
   const [error, setError] = useState<string | null>(null);
-
-  const registerMutation = useMutation(trpc.auth.register.mutationOptions());
 
   const form = useForm({
     defaultValues: {
@@ -58,17 +54,20 @@ function RouteComponent() {
     validators: {
       onSubmit: registerInput,
     },
-    onSubmit: ({ value }) => {
-      registerMutation.mutate(value, {
-        onSuccess: () => {
-          const callbackUrl = search.callbackUrl || "/dashboard";
-
-          navigate({ to: callbackUrl });
-        },
-        onError: (error) => {
-          setError(error.message || "An unknown error occurred");
-        },
+    onSubmit: async ({ value }) => {
+      const { error } = await authClient.signUp.email({
+        name: value.name,
+        email: value.email,
+        password: value.password,
       });
+      if (error) {
+        setError(error.message || "An unknown error occurred");
+        return;
+      }
+
+      const callbackUrl = search.callbackUrl || "/dashboard";
+
+      navigate({ to: callbackUrl });
     },
   });
 
