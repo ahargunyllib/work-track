@@ -16,4 +16,5 @@ export const schema = {
 
 export const db = drizzle(env.D1Database, {
   schema,
+  casing: "snake_case",
 });
