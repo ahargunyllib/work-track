@@ -1,8 +1,10 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
+import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import globalsCss from "@/shared/styles/globals.css?url";
+import Providers from "../shared/components/providers";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -26,17 +28,17 @@ export const Route = createRootRoute({
     ],
   }),
 
-  shellComponent: RootDocument,
+  shellComponent: ShellComponent,
 });
 
-function RootDocument({ children }: { children: React.ReactNode }) {
+function ShellComponent({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        {children}
+        <Providers>{children}</Providers>
         <TanStackDevtools
           config={{
             position: "bottom-right",
@@ -45,6 +47,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             {
               name: "Tanstack Router",
               render: <TanStackRouterDevtoolsPanel />,
+            },
+            {
+              name: "Tanstack Query",
+              render: <ReactQueryDevtoolsPanel />,
             },
           ]}
         />
