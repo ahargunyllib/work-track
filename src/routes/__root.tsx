@@ -1,4 +1,5 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
+import { FormDevtoolsPanel } from "@tanstack/react-form-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
@@ -51,6 +52,10 @@ function ShellComponent({ children }: { children: React.ReactNode }) {
             {
               name: "Tanstack Query",
               render: <ReactQueryDevtoolsPanel />,
+            },
+            {
+              name: "Tanstack Form",
+              render: <FormDevtoolsPanel />,
             },
           ]}
         />
