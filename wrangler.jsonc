@@ -24,5 +24,26 @@
       "head_sampling_rate": 1,
       "persist": true
     }
+  },
+  "env": {
+    "local": {
+      "d1_databases": [
+        {
+          "binding": "work_track",
+          "database_name": "local-work-track",
+          "migrations_dir": "src/server/db/migrations"
+        }
+      ]
+    },
+    "prod": {
+      "d1_databases": [
+        {
+          "binding": "work_track",
+          "database_name": "prod-work-track",
+          "database_id": "3465f2b3-f882-4f42-85f8-b4f6cad7d42a",
+          "migrations_dir": "src/server/db/migrations"
+        }
+      ]
+    }
   }
 }
