@@ -4,12 +4,15 @@ import {
   createRootRouteWithContext,
 } from "@tanstack/react-router";
 
+import type { TRPCRouter } from "@/server/trpc/routers";
+import Providers from "@/shared/components/providers";
 import globalsCss from "@/shared/styles/globals.css?url";
 import type { QueryClient } from "@tanstack/react-query";
-import Providers from "../shared/components/providers";
+import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
+  trpc: TRPCOptionsProxy<TRPCRouter>;
 }>()({
   head: () => ({
     meta: [

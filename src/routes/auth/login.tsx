@@ -1,4 +1,5 @@
-import { authClient } from "@/shared/lib/auth/client";
+import { useTRPC } from "@/shared/lib/trpc";
+import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { zodValidator } from "@tanstack/zod-adapter";
 import { useState } from "react";
@@ -13,38 +14,34 @@ export const Route = createFileRoute("/auth/login")({
   ),
 });
 
-const LoginRequest = z.object({
-  email: z.email(),
-  password: z.string().min(6),
-});
-
 function RouteComponent() {
+  const trpc = useTRPC();
   const search = Route.useSearch();
+  const navigate = Route.useNavigate();
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const loginMutation = useMutation(trpc.auth.login.mutationOptions());
+
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const req = {
-      email: formData.get("email") as string,
-      password: formData.get("password") as string,
-    };
 
-    const parsed = LoginRequest.safeParse(req);
-    if (!parsed.success) {
-      setError(`Invalid input: ${parsed.error.message}`);
-      return;
-    }
+    loginMutation.mutate(
+      {
+        email: event.currentTarget.email.value,
+        password: event.currentTarget.password.value,
+      },
+      {
+        onSuccess: () => {
+          const callbackUrl = search.callbackUrl || "/dashboard";
 
-    const { error } = await authClient.signIn.email({
-      email: parsed.data.email,
-      password: parsed.data.password,
-      callbackURL: search.callbackUrl,
-    });
-    if (error) {
-      setError(error.message || "Login failed");
-      return;
-    }
+          navigate({ to: callbackUrl });
+        },
+
+        onError: (err) => {
+          setError(err.message);
+        },
+      }
+    );
   };
 
   return (
