@@ -106,8 +106,12 @@ function RouteComponent() {
                   roles: ["manager"],
                 },
               ].map((item) => {
-                if (!(data?.user && item.roles.includes(data.user.role))) {
-                  return <SidebarMenuSkeleton />;
+                if (!data?.user) {
+                  return <SidebarMenuSkeleton key={item.to} />;
+                }
+
+                if (!item.roles.includes(data.user.role)) {
+                  return null;
                 }
 
                 const Icon = item.icon;
