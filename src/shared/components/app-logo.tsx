@@ -1,22 +1,14 @@
-export const AppLogo = ({ size = 32 }: { size?: number }) => {
+import { cn } from "../lib/utils";
+
+export const AppLogo = ({ className }: { className?: number }) => {
   return (
-    <svg
-      fill="none"
-      height={size}
-      viewBox="0 0 100 100"
-      width={size}
-      xmlns="http://www.w3.org/2000/svg"
+    <div
+      className={cn(
+        "flex size-8 items-center justify-center rounded-md bg-primary",
+        className
+      )}
     >
-      <title>Work Track Logo</title>
-      <circle cx="50" cy="50" fill="#4F46E5" r="50" />
-      <path
-        d="M50 15C32.4315 15 18.75 28.6815 18.75 46.25C18.75 63.8185 32.4315 77.5 50 77.5C67.5685 77.5 81.25 63.8185 81.25 46.25C81.25 28.6815 67.5685 15 50 15ZM50 70C36.1925 70 25.75 59.5575 25.75 45.75C25.75 31.9425 36.1925 21.5 50 21.5C63.8075 21.5 74.25 31.9425 74.25 45.75C74.25 59.5575 63.8075 70 50 70Z"
-        fill="white"
-      />
-      <path
-        d="M50 30C39.5074 30 31.25 38.2574 31.25 48.75C31.25 59.2426 39.5074 67.5 50 67.5C60.4926 67.5 68.75 59.2426 68.75 48.75C68.75 38.2574 60.4926 30 50 30ZM50 62.5C42.5449 62.5 36.25 56.2051 36.25 48.75C36.25 41.2949 42.5449 35 50 35C57.4551 35 63.75 41.2949 63.75 48.75C63.75 56.2051 57.4551 62.5 50 62.5Z"
-        fill="white"
-      />
-    </svg>
+      <span className="font-bold text-primary-foreground text-sm">W</span>
+    </div>
   );
 };
