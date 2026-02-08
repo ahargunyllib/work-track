@@ -1,7 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/")({ component: App });
-
-function App() {
-  return <h1>Hello World</h1>;
-}
+export const Route = createFileRoute("/")({
+  loader: ({ location }) => {
+    if (location.pathname === "/") {
+      redirect({
+        to: "/dashboard/home",
+        throw: true,
+      });
+    }
+  },
+});
