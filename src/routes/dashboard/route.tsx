@@ -103,7 +103,7 @@ function RouteComponent() {
                   label: "Holidays",
                   to: "/dashboard/holidays",
                   icon: PartyIcon,
-                  roles: ["manager"],
+                  roles: ["manager", "employee"],
                 },
               ].map((item) => {
                 if (!data?.user) {
