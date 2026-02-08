@@ -65,7 +65,7 @@ function RouteComponent() {
         return;
       }
 
-      const callbackUrl = search.callbackUrl || "/dashboard";
+      const callbackUrl = search.callbackUrl || "/company/setup";
 
       navigate({ to: callbackUrl });
     },

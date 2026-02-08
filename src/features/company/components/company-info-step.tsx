@@ -8,17 +8,34 @@ import {
   SelectValue,
 } from "@/shared/components/ui/select";
 
-export function CompanyInfoStep() {
+type CompanyInfoStepProps = {
+  data?: {
+    name: string;
+    country: string;
+    timezone: string;
+  };
+  onChange?: (field: string, value: string) => void;
+};
+
+export function CompanyInfoStep({ data, onChange }: CompanyInfoStepProps) {
   return (
     <>
       <div className="space-y-2">
         <Label htmlFor="title">Company Name</Label>
-        <Input id="title" placeholder="Acme Corporation" />
+        <Input
+          id="title"
+          onChange={(e) => onChange?.("name", e.target.value)}
+          placeholder="Acme Corporation"
+          value={data?.name || ""}
+        />
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="country">Country</Label>
-        <Select>
+        <Select
+          onValueChange={(value) => value && onChange?.("country", value)}
+          value={data?.country || ""}
+        >
           <SelectTrigger id="country">
             <SelectValue placeholder="Select country" />
           </SelectTrigger>
@@ -39,7 +56,10 @@ export function CompanyInfoStep() {
 
       <div className="space-y-2">
         <Label htmlFor="timezone">Timezone</Label>
-        <Select>
+        <Select
+          onValueChange={(value) => value && onChange?.("timezone", value)}
+          value={data?.timezone || ""}
+        >
           <SelectTrigger id="timezone">
             <SelectValue placeholder="Select timezone" />
           </SelectTrigger>

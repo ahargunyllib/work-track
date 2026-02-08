@@ -15,7 +15,10 @@ import {
 } from "@/shared/components/ui/sidebar";
 import UserMenu from "@/shared/components/user-menu";
 import { authClient } from "@/shared/lib/auth/client";
-import { authMiddleware } from "@/shared/middlewares/auth";
+import {
+  authMiddleware,
+  requireCompanyMiddleware,
+} from "@/shared/middlewares/auth";
 import {
   Analytics03Icon,
   ApartmentIcon,
@@ -37,7 +40,7 @@ import {
 export const Route = createFileRoute("/dashboard")({
   component: RouteComponent,
   server: {
-    middleware: [authMiddleware],
+    middleware: [authMiddleware, requireCompanyMiddleware],
   },
   loader: ({ location }) => {
     if (

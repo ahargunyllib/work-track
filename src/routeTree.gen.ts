@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CompanySetupRouteImport } from './routes/company/setup'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
@@ -31,6 +32,11 @@ const DashboardRouteRoute = DashboardRouteRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanySetupRoute = CompanySetupRouteImport.update({
+  id: '/company/setup',
+  path: '/company/setup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/api/health': typeof ApiHealthRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/company/setup': typeof CompanySetupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/dashboard/company/create': typeof DashboardCompanyCreateRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/api/health': typeof ApiHealthRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/company/setup': typeof CompanySetupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/dashboard/company/create': typeof DashboardCompanyCreateRoute
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/api/health': typeof ApiHealthRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
+  '/company/setup': typeof CompanySetupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/dashboard/company/create': typeof DashboardCompanyCreateRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/auth/login'
     | '/auth/register'
+    | '/company/setup'
     | '/api/auth/$'
     | '/api/trpc/$'
     | '/dashboard/company/create'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/auth/login'
     | '/auth/register'
+    | '/company/setup'
     | '/api/auth/$'
     | '/api/trpc/$'
     | '/dashboard/company/create'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/auth/login'
     | '/auth/register'
+    | '/company/setup'
     | '/api/auth/$'
     | '/api/trpc/$'
     | '/dashboard/company/create'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   ApiHealthRoute: typeof ApiHealthRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthRegisterRoute: typeof AuthRegisterRoute
+  CompanySetupRoute: typeof CompanySetupRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiTrpcSplatRoute: typeof ApiTrpcSplatRoute
 }
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/setup': {
+      id: '/company/setup'
+      path: '/company/setup'
+      fullPath: '/company/setup'
+      preLoaderRoute: typeof CompanySetupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/register': {
@@ -317,6 +337,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiHealthRoute: ApiHealthRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthRegisterRoute: AuthRegisterRoute,
+  CompanySetupRoute: CompanySetupRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiTrpcSplatRoute: ApiTrpcSplatRoute,
 }
