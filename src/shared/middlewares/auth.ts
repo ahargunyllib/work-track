@@ -55,6 +55,10 @@ export const requireCompanyMiddleware = createMiddleware().server(
       });
     }
 
+    if (session.user.role !== "manager") {
+      return await next();
+    }
+
     const [profile] = await db
       .select()
       .from(schema.managerProfileTable)

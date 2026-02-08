@@ -1,9 +1,6 @@
 import { AddEmployeeDialog } from "@/features/employees/components/add-employee-dialog";
 import { EmployeeFilters } from "@/features/employees/components/employee-filters";
-import {
-  EmployeeTable,
-  mockEmployees,
-} from "@/features/employees/components/employee-table";
+import { EmployeeTable } from "@/features/employees/components/employee-table";
 import {
   Card,
   CardContent,
@@ -11,7 +8,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui/card";
+import { useTRPC } from "@/shared/lib/trpc";
 import { authMiddleware } from "@/shared/middlewares/auth";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/dashboard/employees/")({
@@ -22,6 +21,12 @@ export const Route = createFileRoute("/dashboard/employees/")({
 });
 
 function RouteComponent() {
+  const trpc = useTRPC();
+  const { data: employees } = useQuery(
+    trpc.employee.listEmployees.queryOptions()
+  );
+  const count = employees?.length ?? 0;
+
   return (
     <div className="space-y-6 p-6">
       <div className="flex items-start justify-between">
@@ -40,8 +45,7 @@ function RouteComponent() {
             <div>
               <CardTitle>Team Members</CardTitle>
               <CardDescription>
-                {mockEmployees.length} employee
-                {mockEmployees.length !== 1 ? "s" : ""}
+                {count} employee{count !== 1 ? "s" : ""}
               </CardDescription>
             </div>
           </div>

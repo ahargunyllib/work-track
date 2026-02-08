@@ -37,6 +37,10 @@ export const auth = betterAuth({
   //     secure: true,
   //     httpOnly: true,
   //   },
+  //   crossSubDomainCookies: {
+  //     enabled: true,
+  //     domain: "work-track.ahargunyllib.dev",
+  //   },
   // },
   plugins: [tanstackStartCookies()],
   user: {
@@ -44,7 +48,7 @@ export const auth = betterAuth({
       role: {
         type: "string",
         defaultValue: "manager",
-        input: false,
+        input: true,
       },
     },
   },
