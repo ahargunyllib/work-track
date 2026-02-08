@@ -17,15 +17,28 @@ import {
   YAxis,
 } from "recharts";
 
-const avgCheckInTimes = [
-  { day: "Mon", time: 8.75 },
-  { day: "Tue", time: 8.85 },
-  { day: "Wed", time: 8.67 },
-  { day: "Thu", time: 8.92 },
-  { day: "Fri", time: 8.58 },
-];
+type CheckInByDay = {
+  dayOfWeek: string;
+  avgTime: string | null;
+};
 
-export function CheckinTimesChart() {
+type CheckinTimesChartProps = {
+  data: CheckInByDay[];
+};
+
+function timeToDecimal(time: string): number {
+  const [h, m] = time.split(":").map(Number);
+  return h + m / 60;
+}
+
+export function CheckinTimesChart({ data }: CheckinTimesChartProps) {
+  const chartData = data
+    .filter((d) => d.avgTime !== null)
+    .map((d) => ({
+      day: d.dayOfWeek,
+      time: timeToDecimal(d.avgTime as string),
+    }));
+
   return (
     <Card>
       <CardHeader>
@@ -42,7 +55,7 @@ export function CheckinTimesChart() {
       </CardHeader>
       <CardContent>
         <ResponsiveContainer height={300} width="100%">
-          <BarChart data={avgCheckInTimes}>
+          <BarChart data={chartData}>
             <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" />
             <XAxis
               dataKey="day"
@@ -64,7 +77,9 @@ export function CheckinTimesChart() {
               formatter={(value: number) => {
                 const hours = Math.floor(value);
                 const minutes = Math.round((value - hours) * 60);
-                return `${hours}:${minutes.toString().padStart(2, "0")} AM`;
+                const period = hours >= 12 ? "PM" : "AM";
+                const h = hours % 12 || 12;
+                return `${h}:${minutes.toString().padStart(2, "0")} ${period}`;
               }}
             />
             <Bar

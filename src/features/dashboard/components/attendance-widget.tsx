@@ -6,55 +6,92 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui/card";
+import { useTRPC } from "@/shared/lib/trpc";
 import {
   Location01Icon,
   LogoutCircle02Icon,
   Time01Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export const AttenanceWidget = () => {
-  const [checkedIn, setCheckedIn] = useState(false);
-  const [checkInTime, setCheckInTime] = useState<string | null>(null);
-  const [location, setLocation] = useState<{ lat: number; lng: number } | null>(
-    null
+  const trpc = useTRPC();
+  const queryClient = useQueryClient();
+
+  const { data, isLoading } = useQuery(trpc.attendance.getToday.queryOptions());
+
+  const checkInMutation = useMutation(
+    trpc.attendance.checkIn.mutationOptions({
+      onSuccess: () => {
+        queryClient.invalidateQueries(trpc.attendance.getToday.queryFilter());
+      },
+    })
+  );
+
+  const checkOutMutation = useMutation(
+    trpc.attendance.checkOut.mutationOptions({
+      onSuccess: () => {
+        queryClient.invalidateQueries(trpc.attendance.getToday.queryFilter());
+      },
+    })
   );
 
   const handleCheckIn = () => {
-    // Get geolocation
+    const deviceInfo = navigator.userAgent;
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          setLocation({
-            lat: position.coords.latitude,
-            lng: position.coords.longitude,
+          checkInMutation.mutate({
+            location: {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude,
+            },
+            deviceInfo,
           });
-          setCheckInTime(new Date().toLocaleTimeString());
-          setCheckedIn(true);
-          // Will connect to tRPC later
-          console.log("Checked in", position.coords);
         },
-        (error) => {
-          console.error("Location error:", error);
-          // Still allow check-in without location
-          setCheckInTime(new Date().toLocaleTimeString());
-          setCheckedIn(true);
+        () => {
+          checkInMutation.mutate({ location: null, deviceInfo });
         }
       );
     } else {
-      setCheckInTime(new Date().toLocaleTimeString());
-      setCheckedIn(true);
+      checkInMutation.mutate({ location: null, deviceInfo });
     }
   };
 
   const handleCheckOut = () => {
-    // Will connect to tRPC later
-    console.log("Checked out");
-    setCheckedIn(false);
-    setCheckInTime(null);
-    setLocation(null);
+    const deviceInfo = navigator.userAgent;
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          checkOutMutation.mutate({
+            location: {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude,
+            },
+            deviceInfo,
+          });
+        },
+        () => {
+          checkOutMutation.mutate({ location: null, deviceInfo });
+        }
+      );
+    } else {
+      checkOutMutation.mutate({ location: null, deviceInfo });
+    }
   };
+
+  const attendance = data?.attendance;
+  const checkedIn = !!attendance?.checkInTime;
+  const checkedOut = !!attendance?.checkOutTime;
+  const isPending =
+    checkInMutation.isPending || checkOutMutation.isPending || isLoading;
+
+  const formatTime = (iso: string) =>
+    new Date(iso).toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+    });
 
   return (
     <Card className="md:col-span-2 lg:col-span-1">
@@ -78,35 +115,59 @@ export const AttenanceWidget = () => {
                     Checked in at
                   </p>
                   <p className="font-bold text-green-900 text-xl dark:text-green-100">
-                    {checkInTime}
+                    {formatTime(attendance.checkInTime)}
                   </p>
                 </div>
               </div>
-              {location && (
+              {attendance.status === "late" && (
+                <p className="text-amber-700 text-sm dark:text-amber-400">
+                  {attendance.lateMinutes} min late · -
+                  {attendance.penaltyPercentage}% penalty
+                </p>
+              )}
+              {attendance.checkOutTime && (
                 <div className="flex items-center gap-3 text-green-700 text-sm dark:text-green-400">
                   <HugeiconsIcon className="size-4" icon={Location01Icon} />
                   <span>
-                    Location captured: {location.lat.toFixed(4)},{" "}
-                    {location.lng.toFixed(4)}
+                    Checked out at {formatTime(attendance.checkOutTime)}
                   </span>
                 </div>
               )}
             </div>
-            <Button
-              className="w-full"
-              onClick={handleCheckOut}
-              size="lg"
-              variant="outline"
-            >
-              <HugeiconsIcon icon={LogoutCircle02Icon} />
-              Check Out
-            </Button>
+            {!checkedOut && (
+              <Button
+                className="w-full"
+                disabled={isPending}
+                onClick={handleCheckOut}
+                size="lg"
+                variant="outline"
+              >
+                <HugeiconsIcon icon={LogoutCircle02Icon} />
+                {checkOutMutation.isPending ? "Checking out..." : "Check Out"}
+              </Button>
+            )}
           </>
         ) : (
-          <Button className="w-full" onClick={handleCheckIn} size="lg">
+          <Button
+            className="w-full"
+            disabled={isPending}
+            onClick={handleCheckIn}
+            size="lg"
+          >
             <HugeiconsIcon icon={Time01Icon} />
-            Check In
+            {checkInMutation.isPending ? "Checking in..." : "Check In"}
           </Button>
+        )}
+        {(checkInMutation.isError || checkOutMutation.isError) && (
+          <p className="text-destructive text-sm">
+            {checkInMutation.error?.message ?? checkOutMutation.error?.message}
+          </p>
+        )}
+        {data && (
+          <p className="text-muted-foreground text-xs">
+            Work starts {data.workStartTime} · {data.gracePeriodMinutes}min
+            grace period
+          </p>
         )}
       </CardContent>
     </Card>

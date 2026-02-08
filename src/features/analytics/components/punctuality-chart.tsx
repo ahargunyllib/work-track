@@ -16,13 +16,23 @@ import {
   Tooltip,
 } from "recharts";
 
-const punctualityData = [
-  { name: "On Time", value: 16, color: "#22c55e" },
-  { name: "Late", value: 2, color: "#f59e0b" },
-  { name: "Absent", value: 2, color: "#ef4444" },
-];
+type PunctualityData = {
+  onTime: number;
+  late: number;
+  absent: number;
+};
 
-export function PunctualityChart() {
+type PunctualityChartProps = {
+  data: PunctualityData;
+};
+
+export function PunctualityChart({ data }: PunctualityChartProps) {
+  const chartData = [
+    { name: "On Time", value: data.onTime, color: "#22c55e" },
+    { name: "Late", value: data.late, color: "#f59e0b" },
+    { name: "Absent", value: data.absent, color: "#ef4444" },
+  ];
+
   return (
     <Card>
       <CardHeader>
@@ -40,7 +50,7 @@ export function PunctualityChart() {
             <Pie
               cx="50%"
               cy="50%"
-              data={punctualityData}
+              data={chartData}
               dataKey="value"
               innerRadius={60}
               label={({ name, percent }) =>
@@ -49,7 +59,7 @@ export function PunctualityChart() {
               labelLine={false}
               outerRadius={100}
             >
-              {punctualityData.map((entry) => (
+              {chartData.map((entry) => (
                 <Cell fill={entry.color} key={entry.name} />
               ))}
             </Pie>

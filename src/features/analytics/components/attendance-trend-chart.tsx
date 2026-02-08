@@ -17,16 +17,27 @@ import {
   YAxis,
 } from "recharts";
 
-const sixMonthTrends = [
-  { month: "Sep", score: 92, present: 20, late: 2, absent: 0 },
-  { month: "Oct", score: 88, present: 18, late: 3, absent: 1 },
-  { month: "Nov", score: 95, present: 21, late: 1, absent: 0 },
-  { month: "Dec", score: 90, present: 19, late: 2, absent: 1 },
-  { month: "Jan", score: 93, present: 20, late: 1, absent: 1 },
-  { month: "Feb", score: 94.5, present: 18, late: 2, absent: 2 },
-];
+type MonthTrend = {
+  month: string;
+  attendanceScore: number;
+};
 
-export function AttendanceTrendChart() {
+type AttendanceTrendChartProps = {
+  data: MonthTrend[];
+};
+
+function formatMonthLabel(month: string) {
+  const [year, m] = month.split("-");
+  const d = new Date(Number(year), Number(m) - 1, 1);
+  return d.toLocaleDateString("en-US", { month: "short" });
+}
+
+export function AttendanceTrendChart({ data }: AttendanceTrendChartProps) {
+  const chartData = data.map((d) => ({
+    month: formatMonthLabel(d.month),
+    score: d.attendanceScore,
+  }));
+
   return (
     <Card>
       <CardHeader>
@@ -35,14 +46,14 @@ export function AttendanceTrendChart() {
           <div>
             <CardTitle>Attendance Score Trend</CardTitle>
             <CardDescription>
-              Performance over the last 6 months
+              Performance over the selected period
             </CardDescription>
           </div>
         </div>
       </CardHeader>
       <CardContent>
         <ResponsiveContainer height={300} width="100%">
-          <AreaChart data={sixMonthTrends}>
+          <AreaChart data={chartData}>
             <defs>
               <linearGradient id="colorScore" x1="0" x2="0" y1="0" y2="1">
                 <stop
