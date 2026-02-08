@@ -1,0 +1,1 @@
+ALTER TABLE `employee_profiles` ADD `company_id` text NOT NULL REFERENCES companies(id);

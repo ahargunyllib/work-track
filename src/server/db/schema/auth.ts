@@ -7,6 +7,7 @@ export const userTable = sqliteTable("users", (t) => ({
   email: t.text().notNull().unique(),
   emailVerified: t.integer({ mode: "boolean" }).default(false).notNull(),
   image: t.text(),
+  role: t.text().default("manager").notNull(),
   createdAt: t
     .integer({ mode: "timestamp_ms" })
     .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)

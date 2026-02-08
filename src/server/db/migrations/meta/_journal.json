@@ -15,6 +15,34 @@
       "when": 1770466027059,
       "tag": "0001_minor_scalphunter",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1770500296805,
+      "tag": "0002_late_proemial_gods",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1770507214606,
+      "tag": "0003_amusing_madrox",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1770507670542,
+      "tag": "0004_freezing_lionheart",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1770508681256,
+      "tag": "0005_hot_phantom_reporter",
+      "breakpoints": true
     }
   ]
 }
