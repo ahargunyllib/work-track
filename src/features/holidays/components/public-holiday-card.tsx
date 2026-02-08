@@ -17,11 +17,13 @@ import { useTRPC } from "@/shared/lib/trpc";
 import { Calendar03Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { authClient } from "../../../shared/lib/auth/client";
 import { AddHolidayDialog } from "./add-holiday-dialog";
 
 export const PublicHolidayCard = () => {
   const trpc = useTRPC();
   const queryClient = useQueryClient();
+  const { data } = authClient.useSession();
 
   const { data: holidays, isLoading } = useQuery(
     trpc.nonWorkingDay.listPublicHolidays.queryOptions({})
@@ -47,7 +49,7 @@ export const PublicHolidayCard = () => {
               Days when attendance is not required
             </CardDescription>
           </div>
-          <AddHolidayDialog />
+          {data?.user?.role === "manager" && <AddHolidayDialog />}
         </div>
       </CardHeader>
       <CardContent>
@@ -92,19 +94,21 @@ export const PublicHolidayCard = () => {
                     </p>
                   </div>
                 </div>
-                <Button
-                  disabled={deleteHolidayMutation.isPending}
-                  onClick={() =>
-                    deleteHolidayMutation.mutate({ id: holiday.id })
-                  }
-                  size="icon"
-                  variant="ghost"
-                >
-                  <HugeiconsIcon
-                    className="text-destructive"
-                    icon={Delete02Icon}
-                  />
-                </Button>
+                {data?.user?.role === "manager" && (
+                  <Button
+                    disabled={deleteHolidayMutation.isPending}
+                    onClick={() =>
+                      deleteHolidayMutation.mutate({ id: holiday.id })
+                    }
+                    size="icon"
+                    variant="ghost"
+                  >
+                    <HugeiconsIcon
+                      className="text-destructive"
+                      icon={Delete02Icon}
+                    />
+                  </Button>
+                )}
               </div>
             ))}
           </div>
